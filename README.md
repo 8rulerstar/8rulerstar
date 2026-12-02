@@ -20,7 +20,7 @@
 <details>
 <summary>🇰🇷 한국어 요약</summary>
 
-- 멀티미디어공학 전공 학생(2027년 8월 졸업 예정)이고 컴퓨터 비전 인턴으로 일하고 있습니다. 서울에 있으며 원격 근무도 가능합니다.
+- 멀티미디어공학 전공 학생이고 컴퓨터 비전 인턴으로 일하고 있습니다. 서울에 있으며 원격 근무도 가능합니다.
 - Roboflow supervision의 **COCO keypoint mAP** 지표 첫 버전을 작성했고, 메인테이너가 확장해 0.31.0의 대표 기능 중 하나로 릴리스됐습니다.
 - YOLO(Ultralytics)의 **COCO 변환기**(`convert_coco`)가 키포인트 없는 사람을 남겨 자세 인식 점수가 실제보다 낮게 나오던 문제를 찾아 pycocotools와 비교해 재현했고, 이를 근거로 메인테이너가 변환기 한 줄로 고쳤습니다. (공식 COCO pose 점수는 영향 없음)
 - 리버스 엔지니어링 도구 **rea**에 Unity(IL2CPP) 게임 분석 기능(원본 구현)을 기여했고, 메인테이너가 상당 부분 다시 손봐 머지한 뒤 6.8.0에 릴리스됐습니다. 메인테이너가 손보기 전의 제 실험 브랜치를 두 사용자가 각자의 상용 빌드로 검증했고, Windows 빌드에서 제네릭을 제외한 메서드 이름 11만여 개가 Il2CppDumper 결과와 차이 없이 일치했습니다. 이후 데스크톱 앱의 Unity 멤버 제안 기능(#5511)으로 6.9.0 릴리스 노트 감사 명단에도 올랐습니다.
@@ -29,6 +29,8 @@
 - 자세 인식 측정값을 점검하는 **poseaudit**, 모델 학습이 멈추거나 NaN이 나거나 끝나면 휴대폰으로 알려 주는 **Epokio**를 만들어 공개 배포했습니다.
 - Epokio는 ntfy 공식 문서의 커뮤니티 프로젝트 목록에, macbook-als-spectral은 리버스 엔지니어링 사례 목록 Awesome-REA에 실렸습니다.
 - 램지 수 하한을 올리는 구성을 계산으로 찾아 검산 스크립트와 함께 공개했습니다(예: R(7,16) ≥ 708, 서베이 값 629). 동료 심사 전 결과입니다.
+- 이 기록은 외부에서도 쓰이고 있습니다: 수학 상수 기록 데이터베이스 Leaps in Bounds가 R(7,12) ≥ 420을 등재했고, quantavane-ramsey-records는 자기 R(7,16) 값을 정정하며 708을 제 결과로 밝혔습니다.
+- Sherrington–Kirkpatrick 스핀글래스에서 안정 이분할의 최대 에너지가 1차 모멘트 예측과 같아지는 정확한 경계 b_× ≈ 0.2861을 증명했습니다. 이 경계가 행렬의 BBP 이상치 전이와 같고, Dandi–Gamarnik–Zdeborová가 수치로만 추정한 임계값과 일치함을 보였습니다. 구간 산술 컴퓨터 보조 증명이며 동료 심사 전입니다.
 
 </details>
 
@@ -109,7 +111,9 @@ Also [RIPOSTE](https://8rulerstar.itch.io/riposte), a parry-first bullet-hell ro
 
 ### Research
 
-**[ramsey-lower-bounds](https://github.com/8rulerstar/ramsey-lower-bounds)**: constructions that raise lower bounds for several classical Ramsey numbers, for example R(7,16) ≥ 708 where the dynamic survey *Small Ramsey Numbers* (rev. 18) lists 629, with graphs and checkers you can run. Computational results, not peer reviewed; archived on Zenodo ([10.5281/zenodo.24128875](https://doi.org/10.5281/zenodo.24128875)).
+**[ramsey-lower-bounds](https://github.com/8rulerstar/ramsey-lower-bounds)**: constructions that raise lower bounds for several classical Ramsey numbers, for example R(7,16) ≥ 708 where the dynamic survey *Small Ramsey Numbers* (rev. 18) lists 629, with graphs and checkers you can run. Computational results, not peer reviewed; archived on Zenodo ([10.5281/zenodo.24128875](https://doi.org/10.5281/zenodo.24128875)). Listed in [Leaps in Bounds](https://leapsinbounds.org) (R(7,12) ≥ 420) and credited in [quantavane-ramsey-records](https://github.com/arhancanli/quantavane-ramsey-records) (R(7,16) ≥ 708).
+
+**[gaussian-sk-energy-boundary](https://github.com/8rulerstar/gaussian-sk-energy-boundary)**: stable bisections in the Sherrington–Kirkpatrick spin glass. Proves the exact threshold b<sub>×</sub> ≈ 0.2861 below which the maximum energy falls short of the first-moment prediction, and identifies it with a BBP outlier transition and with the threshold that Dandi, Gamarnik and Zdeborová estimated numerically. Computer-assisted (interval arithmetic), not peer reviewed.
 
 ### More open source
 
