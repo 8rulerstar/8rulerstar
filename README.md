@@ -18,10 +18,10 @@
 <details>
 <summary>🇰🇷 한국어 요약</summary>
 
-- 멀티미디어공학 전공 학생이자 컴퓨터 비전 인턴이고, 서울에 있습니다.
-- 외부 오픈소스 15곳에 PR 33건이 머지됐습니다. Roboflow supervision의 COCO keypoint mAP 지표 첫 버전을 썼고, YOLO(Ultralytics)에서 convert_coco로 변환한 데이터의 자세 인식 점수가 낮게 나오던 원인을 찾아 재현했습니다(공식 COCO 점수는 영향 없음).
-- 리버스 엔지니어링 도구 rea에 Unity(IL2CPP) 게임 분석 기능의 원본 구현을 기여했고, 메인테이너가 다시 손봐 6.8.0에 릴리스했습니다. 다른 사용자가 이 기능의 Ghidra 시드 출력이 "매우 유용했다"고 남겼습니다.
-- poseaudit, Epokio 같은 도구와 게임을 만들었고, 램지 수 하한 계산 결과(예: R(7,16) ≥ 708)를 검산 스크립트와 함께 공개했습니다(동료 심사 전).
+- 서울의 멀티미디어공학 전공 학생이자 컴퓨터 비전 인턴입니다.
+- 외부 오픈소스 15곳에 PR 33건이 머지됐습니다. Roboflow supervision의 COCO keypoint mAP 지표 첫 버전을 썼고, YOLO(Ultralytics)에서 convert_coco로 변환한 데이터의 자세 추정 점수가 낮게 나오던 문제를 재현하고 원인을 찾았습니다(공식 COCO 점수는 영향 없음).
+- 리버스 엔지니어링 도구 rea에 Unity(IL2CPP) 게임 분석 기능의 초기 구현을 기여했고, 메인테이너가 다시 손봐 6.8.0에 릴리스했습니다. 다른 사용자가 이 기능의 Ghidra 시드 출력이 "매우 유용했다"고 남겼습니다.
+- poseaudit, Epokio 같은 도구와 게임을 만들었고, 램지 수 하한 계산 결과(예: R(7,16) ≥ 708)를 검산 스크립트와 함께 공개했습니다(동료 심사를 거치지 않은 계산 결과).
 
 </details>
 
@@ -46,7 +46,7 @@ Measures how far angles and lengths computed from pose keypoints disagree with t
 
 **rea: Unity IL2CPP reverse engineering** · [#3807](https://github.com/morluto/rea/pull/3807), [#5326](https://github.com/morluto/rea/pull/5326), [#5327](https://github.com/morluto/rea/pull/5327), [#5785](https://github.com/morluto/rea/pull/5785), [#6989](https://github.com/morluto/rea/pull/6989)
 - **Problem:** in a stripped IL2CPP build, method names live in `global-metadata.dat` and the code in a separate native binary. In one Android game, Ghidra's ELF loader found 128 functions; seeds from Il2CppDumper output, applied before auto-analysis, created the other ~117,000 ([#5112](https://github.com/morluto/rea/issues/5112)).
-- **My part:** wrote the original implementation: a `global-metadata.dat` reader (versions 24, 27, 29, 31, 39; #3807, #5326), linking methods to native addresses in PE, ELF and Mach-O with Ghidra seeds so a function decompiles by name, generic method instances (#5785), and arm64 builds whose registration tables were inlined by link-time optimization (#6989, 13 of its 15 commits).
+- **My part:** wrote the original implementation: a `global-metadata.dat` reader (versions 24, 27, 29, 31, 39; #3807, #5326), linking methods to native addresses in PE, ELF and Mach-O with Ghidra seeds so a function decompiles by name, generic method instances (#5785), and arm64 builds where link-time optimization inlined the code that registers the metadata tables (#6989, 13 of its 15 commits).
 - **Maintainers' change:** they substantially reworked #5326 and #5327 (bounds on metadata expansion and native linking, pointer tables spanning loader ranges, overlapping candidates, queryable evidence), and added compact metadata queries (#3807) and a shared image-mapping performance fix (#6989). Released in [rea 6.8.0](https://github.com/morluto/rea/releases/tag/rea-agents-6.8.0).
 - **Checked against Il2CppDumper:** two users ran my experimental branch (554ffa1c9, before the maintainers' rework) on commercial builds and matched all 111,771 non-generic names (Windows x64) and all 58,901 metadata-linked addresses (Android, after a zero-fill fix the tester proposed); on a public MIT-licensed build I found 0 differences in 43,198 Windows code rows, and a maintainer added 42,098 Android rows with 0 differences ([#5112](https://github.com/morluto/rea/issues/5112), [#5327](https://github.com/morluto/rea/pull/5327)).
 - **Since release:** another user wrote that the `--ghidra-seeds` output "has been very helpful" ([#10910](https://github.com/morluto/rea/issues/10910)), and after the rework the maintainer's metadata-only test on REA 6.10.1 read a public Unity 6 game's 103,610 methods in about 2 s ([#3607](https://github.com/morluto/rea/issues/3607)). A follow-up PR elsewhere ([sjmaple/cr-rea#9](https://github.com/sjmaple/cr-rea/pull/9)) builds on my IL2CPP branch and credits me with the original implementation.
