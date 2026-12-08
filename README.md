@@ -4,7 +4,7 @@
 
 📧 bkbkjang@gmail.com · 🎮 [itch.io](https://8rulerstar.itch.io)
 
-- **32 merged PRs in 14 external repos** (Dec 2026; [list](https://github.com/search?q=is%3Apr+author%3A8rulerstar+is%3Amerged+-user%3A8rulerstar+-repo%3Agaeun-k%2FADS&type=pullrequests)): rea 9 · Ultralytics 4 · SurfSense 3 · supervision 3 · RF-DETR 2 · 11 more in 9 repos. My own repos and a team project are not counted.
+- **33 merged PRs in 15 external repos** (Dec 2026; [list](https://github.com/search?q=is%3Apr+author%3A8rulerstar+is%3Amerged+-user%3A8rulerstar+-repo%3Agaeun-k%2FADS&type=pullrequests)): rea 9 · Ultralytics 4 · SurfSense 3 · supervision 3 · RF-DETR 2 · 12 more in 10 repos. My own repos and a team project are not counted.
 - **Named in the release notes of 10 projects.** supervision and RF-DETR thank me by name in the written part of their notes; rea includes me in its group thank-you lists.
 
   <details><summary>All releases</summary>
@@ -19,7 +19,7 @@
 <summary>🇰🇷 한국어 요약</summary>
 
 - 멀티미디어공학 전공 학생이자 컴퓨터 비전 인턴입니다. 서울에 있고 원격 근무도 가능합니다.
-- 외부 오픈소스 14곳에 PR 32건이 머지됐습니다. Roboflow supervision의 COCO keypoint mAP 지표 첫 버전을 썼고, YOLO(Ultralytics)에서 convert_coco로 변환한 데이터의 자세 인식 점수가 낮게 나오던 원인을 찾아 재현했습니다(공식 COCO 점수는 영향 없음).
+- 외부 오픈소스 15곳에 PR 33건이 머지됐습니다. Roboflow supervision의 COCO keypoint mAP 지표 첫 버전을 썼고, YOLO(Ultralytics)에서 convert_coco로 변환한 데이터의 자세 인식 점수가 낮게 나오던 원인을 찾아 재현했습니다(공식 COCO 점수는 영향 없음).
 - 리버스 엔지니어링 도구 rea에 Unity(IL2CPP) 게임 분석 기능의 원본 구현을 기여했고, 메인테이너가 다시 손봐 6.8.0에 릴리스했습니다. 다른 사용자가 이 기능의 Ghidra 시드 출력이 "매우 유용했다"고 남겼습니다.
 - poseaudit, Epokio 같은 도구와 게임을 만들었고, 램지 수 하한 계산 결과(예: R(7,16) ≥ 708)를 검산 스크립트와 함께 공개했습니다(동료 심사 전).
 
@@ -43,7 +43,7 @@
 - **My part:** wrote the original implementation: a `global-metadata.dat` reader (versions 24, 27, 29, 31, 39; #3807, #5326), linking methods to native addresses in PE, ELF and Mach-O with Ghidra seeds so a function decompiles by name, generic method instances (#5785), and arm64 builds whose registration tables were inlined by link-time optimization (#6989, 13 of its 15 commits).
 - **Maintainers' change:** they substantially reworked #5326 and #5327 (bounds on metadata expansion and native linking, pointer tables spanning loader ranges, overlapping candidates, queryable evidence), and added compact metadata queries (#3807) and a shared image-mapping performance fix (#6989). Released in [rea 6.8.0](https://github.com/morluto/rea/releases/tag/rea-agents-6.8.0).
 - **Checked against Il2CppDumper:** two users ran my experimental branch (554ffa1c9, before the maintainers' rework) on commercial builds and matched all 111,771 non-generic names (Windows x64) and all 58,901 metadata-linked addresses (Android, after a zero-fill fix the tester proposed); on a public MIT-licensed build I found 0 differences in 43,198 Windows code rows, and a maintainer added 42,098 Android rows with 0 differences ([#5112](https://github.com/morluto/rea/issues/5112), [#5327](https://github.com/morluto/rea/pull/5327)).
-- **Since release:** another user wrote that the `--ghidra-seeds` output "has been very helpful" ([#10910](https://github.com/morluto/rea/issues/10910)), and after the rework the maintainer's metadata-only test on REA 6.10.1 read a public Unity 6 game's 103,610 methods in about 2 s ([#3607](https://github.com/morluto/rea/issues/3607)).
+- **Since release:** another user wrote that the `--ghidra-seeds` output "has been very helpful" ([#10910](https://github.com/morluto/rea/issues/10910)), and after the rework the maintainer's metadata-only test on REA 6.10.1 read a public Unity 6 game's 103,610 methods in about 2 s ([#3607](https://github.com/morluto/rea/issues/3607)). A follow-up PR elsewhere ([sjmaple/cr-rea#9](https://github.com/sjmaple/cr-rea/pull/9)) builds on my IL2CPP branch and credits me with the original implementation.
 
 <p><img src="assets/rea.gif" width="560" alt="rea: a stripped Unity IL2CPP function decompiles with FUN_ names in Ghidra alone, then rea links global-metadata.dat to native addresses and the same function decompiles with Sample_Box&lt;int&gt;__Put and System_String__Concat names">
 <br><sub>Unity 2022.3 sample built for this demo, Ghidra 12.1.4, rea main 1173c0a9d</sub></p>
@@ -85,7 +85,7 @@ Reads the MacBook lid angle sensor to remove the lid's tilt from webcam head pit
 
 ### Research (computational, not peer reviewed)
 
-- **[ramsey-lower-bounds](https://github.com/8rulerstar/ramsey-lower-bounds):** constructions that raise lower bounds for several classical Ramsey numbers, e.g. R(7,16) ≥ 708 where the survey *Small Ramsey Numbers* (rev. 18) lists 629, with graphs and checkers ([Zenodo](https://doi.org/10.5281/zenodo.24128875)). Listed in [Leaps in Bounds](https://leapsinbounds.org) (R(7,12) ≥ 420) and credited in [quantavane-ramsey-records](https://github.com/arhancanli/quantavane-ramsey-records).
+- **[ramsey-lower-bounds](https://github.com/8rulerstar/ramsey-lower-bounds):** constructions that raise lower bounds for several classical Ramsey numbers, e.g. R(7,16) ≥ 708 where the survey *Small Ramsey Numbers* (rev. 18) lists 629, with graphs and checkers ([Zenodo](https://doi.org/10.5281/zenodo.24128875)). Listed in [Leaps in Bounds](https://leapsinbounds.org) (R(7,12) ≥ 420); [quantavane-ramsey-records](https://github.com/arhancanli/quantavane-ramsey-records) credits R(7,16) to me ahead of its own result. Others build on the gluing theorems: 99 of the 144 bounds in [Galyavin's R(4,t) deposit](https://doi.org/10.5281/zenodo.24684753) come from graphs glued with my Theorems H and B, and [ramsey_records](https://github.com/jamesal1/ramsey_records) formalizes a special case of my heptagon construction in Lean and cites my bounds as the previous records, some of which it has since raised.
 - **[gaussian-sk-energy-boundary](https://github.com/8rulerstar/gaussian-sk-energy-boundary):** a computer-assisted proof (interval arithmetic) that b<sub>×</sub> ≈ 0.2861 is the exact margin at and above which (up to the existence threshold h<sub>*</sub> ≈ 0.3513) the maximum energy of stable bisections in the Sherrington–Kirkpatrick spin glass reaches its first-moment upper bound, matching a BBP outlier transition and a threshold Dandi, Gamarnik and Zdeborová estimated numerically.
 
 ### More open source
