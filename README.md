@@ -1,6 +1,6 @@
 ## Hi, I'm Byungkun Jang 👋
 
-**Looking for computer vision / ML engineer roles (model evaluation, data quality, ML tooling).** Multimedia engineering student and computer vision intern · Seoul · open to remote. I check whether pose-estimation metrics measure what they claim, build Unity IL2CPP reverse-engineering support, and make small games.
+**Multimedia engineering student and computer vision intern · Seoul.** I check whether pose-estimation metrics measure what they claim, build Unity IL2CPP reverse-engineering support, and make small games.
 
 📧 bkbkjang@gmail.com · 🎮 [itch.io](https://8rulerstar.itch.io)
 
@@ -18,7 +18,7 @@
 <details>
 <summary>🇰🇷 한국어 요약</summary>
 
-- 컴퓨터 비전/ML 엔지니어(모델 평가, 데이터 품질, ML 도구) 직무를 찾고 있습니다. 멀티미디어공학 전공 학생이자 컴퓨터 비전 인턴이고, 서울에 있으며 원격 근무도 가능합니다.
+- 멀티미디어공학 전공 학생이자 컴퓨터 비전 인턴이고, 서울에 있습니다.
 - 외부 오픈소스 15곳에 PR 33건이 머지됐습니다. Roboflow supervision의 COCO keypoint mAP 지표 첫 버전을 썼고, YOLO(Ultralytics)에서 convert_coco로 변환한 데이터의 자세 인식 점수가 낮게 나오던 원인을 찾아 재현했습니다(공식 COCO 점수는 영향 없음).
 - 리버스 엔지니어링 도구 rea에 Unity(IL2CPP) 게임 분석 기능의 원본 구현을 기여했고, 메인테이너가 다시 손봐 6.8.0에 릴리스했습니다. 다른 사용자가 이 기능의 Ghidra 시드 출력이 "매우 유용했다"고 남겼습니다.
 - poseaudit, Epokio 같은 도구와 게임을 만들었고, 램지 수 하한 계산 결과(예: R(7,16) ≥ 708)를 검산 스크립트와 함께 공개했습니다(동료 심사 전).
